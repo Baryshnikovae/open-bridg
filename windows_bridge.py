@@ -60,7 +60,7 @@ def execute(req):
 def main():
     if not CERT.is_file():
         raise SystemExit("Missing bridge-cert.pem next to this script")
-    host = input("Mac IPv4: ").strip()
+    host = "172.16.247.130"
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
     ctx.load_verify_locations(cafile=str(CERT))
     ctx.minimum_version = ssl.TLSVersion.TLSv1_2
